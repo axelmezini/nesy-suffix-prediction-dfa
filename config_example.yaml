@@ -6,7 +6,7 @@ losses: [baseline, GLL, LLL] # baseline | GLL | LLL
 
 noise_levels: [10, 20, 30, 40] # 10 | 20 | 30 | 40
 alpha_levels: [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95] # 0 <= alpha <= 1
-temperature: 0.7 # sampling temperature at test time
+temperature: 0.7 # Sampling temperature at test time
 nr_runs: 15 # Number of runs for each configuration
 
 hidden_dim: 100 # Number of hidden dimensions of architecture
