@@ -101,7 +101,7 @@ class Experiment:
         elif architecture == 'transformer':
             return Transformer(len(vocabulary), 128, 8, 2, 256, int(int(train_ds.size(1)) * 2 + 32)).to(self.config.device)
         else:
-            print(f'Architecture "{architecture}" is not supported. See config or defaults.')
+            print(f"Architecture '{architecture}' is not supported. See config or defaults.")
             return None
 
     def define_loss(self, loss, neural_network, tensor_dfa):
@@ -116,7 +116,7 @@ class Experiment:
         elif loss == 'LLL':
             return LocalLogicLoss(tensor_dfa, self.alpha)
         else:
-            print(f'Loss "{loss}" is not supported. See config or defaults.')
+            print(f"Loss '{loss}' is not supported. See config or defaults.")
             return None
 
     def create_experiment_folder(self):
