@@ -8,7 +8,7 @@ import torch.nn.functional as F
 class EarlyStopping:
     """
     Tracks training loss across epochs and signals when to stop: either the
-    loss hasn't improved by more than min_delta for 'patience' epochs in a
+    loss hasn't improved by more than min_delta for "patience" epochs in a
     row, or the loss has already dropped below min_loss
     """
     def __init__(self, patience, min_delta, min_loss):
