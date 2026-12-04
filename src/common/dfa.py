@@ -42,7 +42,7 @@ class SymbolicDFA:
         evaluates its boolean guard formula against every possible single
         active label to expand it into concrete labeled edges. Then adds a
         single shared accepting sink and rejecting sink state (reached via
-        an 'end' event), classifies every state as accepting/rejecting/
+        an "end" event), classifies every state as accepting/rejecting/
         neutral, and makes both sink states self-looping on every label so
         sequences can run indefinitely from them.
         """
@@ -79,7 +79,7 @@ class SymbolicDFA:
         final_rejecting = max(self.graph.nodes) + 2
         self.graph.add_node(self.accepting_state)
 
-        # Every original state gets an 'end' transition into either the
+        # Every original state gets an "end" transition into either the
         # single shared accepting sink or the single shared rejecting sink
         for state in initial_states:
             if state in temp_accepting_states:
@@ -96,7 +96,7 @@ class SymbolicDFA:
             else:
                 self.state_types[state] = 0
 
-        # Make both sinks absorbing: every label (including 'end') loops back to itself
+        # Make both sinks absorbing: every label (including "end") loops back to itself
         for label in self.labels + ['end']:
             self.graph.add_edge(final_rejecting, final_rejecting, label)
             self.graph.add_edge(self.accepting_state, self.accepting_state, label)
@@ -134,7 +134,7 @@ size = "7.5,10.5";
 edge [fontname = Courier];
 node [height = .5, width = .5];
 """
-        end = f'node [shape = doublecircle]; {self.accepting_state};'
+        end = f"node [shape = doublecircle]; {self.accepting_state};"
         start = f'node [shape = circle]; {self.initial_state};\ninit [shape = plaintext, label = ""];\ninit -> {self.initial_state};'
         transitions_string = ""
         for src, dst, label in self.graph.edges:
