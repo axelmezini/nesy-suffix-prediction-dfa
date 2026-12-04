@@ -65,9 +65,11 @@ class GlobalLogicLoss(nn.Module):
 
 
 def gumbel_softmax(logits, temperature=1.0, eps=1e-10):
-    # Adds Gumbel noise to log-probabilities and applies a temperature-scaled
-    # softmax, giving a differentiable approximation of sampling a discrete
-    # category (lower temperature -> closer to a true one-hot sample)
+    """
+    Adds Gumbel noise to log-probabilities and applies a temperature-scaled
+    softmax, giving a differentiable approximation of sampling a discrete
+    category (lower temperature -> closer to a true one-hot sample)
+    """
     u = torch.rand_like(logits)
     gumbel_noise = -torch.log(-torch.log(u + eps) + eps)
     y = logits + gumbel_noise
