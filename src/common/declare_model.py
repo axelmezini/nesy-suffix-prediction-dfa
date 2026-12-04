@@ -37,7 +37,7 @@ class Model:
 
     def write_formula_to_file(self):
         with open(str(self.folder_path / f'{self.name}_ltl.txt', 'w')) as f:
-            f.write(' &\n'.join(self.formulas))
+            f.write(" &\n".join(self.formulas))
 
 
 class DeclareConstraint:
@@ -116,4 +116,5 @@ def clean_activity_name(name):
     Normalizes an activity name into a valid LTL atom identifier
     (lowercase, spaces/dashes/dots/parens replaced with underscores, "a_" prefixed)
     """
-    return f"a_{name.lower().replace(' ', '_').replace('-', '_').replace('.', '_').replace('(', '_').replace(')', '_')}"
+    renamed = name.lower().replace(' ', '_').replace('-', '_').replace('.', '_').replace('(', '_').replace(')', '_')
+    return f'a_{renamed}'
