@@ -34,14 +34,14 @@ def plot_metric_bars(dataframe, split, metric, folder_path):
             errorbar='sd'
         )
         ax.yaxis.grid(True, color='black', alpha=0.4)
-        ax.set_title(f'{strat} sampling'.capitalize())
-        ax.set_xlabel('Prefix length')
-        ax.set_ylabel(metric.replace('_', ' ').capitalize())
+        ax.set_title(f"{strat} sampling".capitalize())
+        ax.set_xlabel("Prefix length")
+        ax.set_ylabel(metric.replace("_", " ").capitalize())
         ax.legend_.remove()  # per-subplot legends removed in favor of one shared legend below
 
     fig.suptitle(f"{split} {metric.replace('_', ' ')}".capitalize())
     handles, labels = axes[-1].get_legend_handles_labels()
-    fig.legend(handles, labels, title='Loss', loc='center', ncol=len(losses_list), bbox_to_anchor=(0.5, -0.02))
+    fig.legend(handles, labels, title="Loss", loc='center', ncol=len(losses_list), bbox_to_anchor=(0.5, -0.02))
 
     plt.tight_layout()
     plt.savefig(str(folder_path / f'{split}_{metric}.png'), bbox_inches='tight')
