@@ -57,7 +57,7 @@ class Config(SimpleNamespace):
 
         for k, default in DEFAULTS.items():
             if k not in v_cfg:
-                print(f'Value for parameter {k} not found in config file. Set default to: {default}.')
+                print(f"Value for parameter {k} not found in config file. Set default to: {default}.")
                 v_cfg[k] = deepcopy(default)
         return v_cfg
 
