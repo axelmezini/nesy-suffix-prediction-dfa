@@ -88,7 +88,7 @@ class Log:
                     break
             traces_strings.append(', '.join(trace_events))
 
-        return '\n'.join(traces_strings)
+        return "\n".join(traces_strings)
 
     def order(self):
         """
